@@ -17,6 +17,7 @@ in
     enableZshIntegration = config.programs.zsh.enable;
     extraPackages = with pkgs; [
       exiftool
+      unrar
     ];
     theme = {
       app = {
@@ -35,6 +36,24 @@ in
       mgr = {
         mouse_events = [ ];
       };
+
+      opener.extract-rar = [
+        {
+          run = "sh -c 'for f do unrar x -o+ -idq \"$f\" || 7zz x -aou -sccUTF-8 \"$f\"; done' sh %s";
+          desc = "Extract RAR here";
+        }
+      ];
+
+      open.prepend_rules = [
+        {
+          mime = "application/{rar,vnd.rar,x-rar,x-rar-compressed}";
+          use = "extract-rar";
+        }
+        {
+          url = "*.{rar,cbr}";
+          use = "extract-rar";
+        }
+      ];
     };
     plugins = {
       chmod = {
