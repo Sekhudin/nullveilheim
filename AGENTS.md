@@ -116,7 +116,9 @@ During implementation:
 ## AI Tooling Conventions
 
 - Store project-specific OpenCode configuration under `.opencode/`.
-- Store custom agents under `.opencode/agents/`.
+- Store canonical custom agents under `.agents/agents/<agent-name>/agent.md`.
+- Keep native OpenCode definitions under `.opencode/agents/` compatible with the
+  active OpenCode configuration while the canonical migration is in progress.
 - Store reusable, cross-agent skills under `.agents/skills/`.
 - Agent tools should use the shared skills from `.agents/skills/` when supported.
 - Keep agents and skills focused, documented, and limited to the permissions they need.

@@ -1,4 +1,5 @@
 ---
+name: nix-coder
 description: Implements focused Nix configuration changes safely and validates the result
 mode: subagent
 color: "#4285f4" # blue

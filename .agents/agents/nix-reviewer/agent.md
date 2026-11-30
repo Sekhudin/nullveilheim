@@ -1,4 +1,5 @@
 ---
+name: nix-reviewer
 description: Reviews Nix configuration changes for correctness, safety, and consistency
 mode: subagent
 color: "#34a853" # green

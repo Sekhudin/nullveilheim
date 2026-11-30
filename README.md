@@ -101,8 +101,9 @@ The repository is organized around several layers:
 - `parts/` — flake-parts modules, packages, overlays, development shells, and services.
 - `shared/` — reusable helpers, colors, icons, and internal libraries.
 - `secrets/` — encrypted SOPS data; secret values are intentionally not documented.
-- `.opencode/` — OpenCode configuration and custom agents.
+- `.agents/agents/` — canonical, portable custom agent definitions.
 - `.agents/skills/` — reusable repository development skills.
+- `.opencode/` — OpenCode configuration and native OpenCode agent definitions.
 - `AGENTS.md` — project-wide development and safety instructions.
 
 For the complete architecture and dependency flow, see
@@ -233,8 +234,8 @@ For formatting, diff checks, and the contribution workflow, see
 ```text
 .
 ├── .github/              # CI workflows and GitHub templates
-├── .agents/              # reusable repository skills
-├── .opencode/            # OpenCode configuration and custom agents
+├── .agents/              # canonical agents and reusable repository skills
+├── .opencode/            # OpenCode configuration and native agents
 ├── AGENTS.md             # project-wide instructions
 ├── configurations/       # host and user entrypoints
 ├── docs/                 # detailed documentation and images
@@ -245,6 +246,10 @@ For formatting, diff checks, and the contribution workflow, see
 ├── flake.nix
 └── flake.lock
 ```
+
+Custom agents are being migrated to `.agents/agents/` as canonical definitions;
+the existing native OpenCode path remains available through the compatibility
+link at `.opencode/agents`.
 
 ## Status
 
