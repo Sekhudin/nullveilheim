@@ -18,6 +18,7 @@
       };
 
       inherit (inputs.self.packages.${system})
+        fuck-agents
         nixvim
         yakc
         ;
