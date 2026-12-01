@@ -13,8 +13,13 @@ in
       onboarding = false;
       keys = {
         prefix = "ctrl+space";
-        workspace_picker = "";
+        toggle_sidebar = "prefix+e";
+        edit_scrollback = "prefix+shift+e";
         goto = "prefix+space";
+
+        workspace_picker = "";
+        next_workspace = "prefix+]";
+        previous_workspace = "prefix+[";
 
         new_workspace = "prefix+a";
         close_workspace = "prefix+shift+a";
@@ -31,13 +36,13 @@ in
         focus_pane_up = "prefix+k";
         focus_pane_right = "prefix+l";
 
-        resize_pane_left = "prefix+shift+h";
-        resize_pane_down = "prefix+shift+j";
-        resize_pane_up = "prefix+shift+k";
-        resize_pane_right = "prefix+shift+l";
+        swap_pane_left = "prefix+shift+h";
+        swap_pane_down = "prefix+shift+j";
+        swap_pane_up = "prefix+shift+k";
+        swap_pane_right = "prefix+shift+l";
 
-        previous_tab = "prefix+n";
-        next_tab = "prefix+shift+n";
+        previous_tab = "prefix+shift+n";
+        next_tab = "prefix+n";
         rename_tab = "prefix+comma";
         rename_workspace = "prefix+shift+comma";
 
