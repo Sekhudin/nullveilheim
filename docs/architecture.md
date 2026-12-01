@@ -35,8 +35,9 @@ NixOS / nix-darwin / Home Manager
 | `docs/` | Repository documentation and desktop images. |
 | `.github/` | GitHub workflows, issue forms, and pull request templates. |
 | `secrets/` | Encrypted SOPS data. Secret values are not documented here. |
+| `.agents/agents/` | Canonical, portable custom agent definitions. |
 | `.agents/skills/` | Reusable repository development skills. |
-| `.opencode/` | OpenCode configuration and custom agents. |
+| `.opencode/` | OpenCode configuration and native OpenCode agent definitions. |
 | `AGENTS.md` | Project-wide development and safety instructions. |
 
 ## Entrypoint Wiring

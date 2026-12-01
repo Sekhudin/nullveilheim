@@ -16,6 +16,9 @@
       rage
       ack
 
+      # self packages
+      fuck-agents
+
       # multi-media
       asciinema
       asciinema-agg

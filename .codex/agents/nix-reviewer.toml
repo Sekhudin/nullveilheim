@@ -1,37 +1,6 @@
----
-description: Reviews Nix configuration changes for correctness, safety, and consistency
-mode: subagent
-color: "#34a853" # green
-permissions:
-  # The reviewer must not modify files.
-  - action: edit
-    resource: "*"
-    effect: deny
-
-  # The reviewer must not commit, push, or run arbitrary commands.
-  - action: shell
-    resource: "*"
-    effect: deny
-
-  # Allow safe read-only Git inspection.
-  - action: shell
-    resource: "git status*"
-    effect: allow
-  - action: shell
-    resource: "git diff*"
-    effect: allow
-  - action: shell
-    resource: "git log*"
-    effect: allow
-
-  # Do not expose encrypted secrets or SOPS metadata to the reviewer.
-  - action: read
-    resource: "secrets/**"
-    effect: deny
-  - action: read
-    resource: ".sops.yaml"
-    effect: deny
----
+name = "nix-reviewer"
+description = "Reviews Nix configuration changes for correctness, safety, and consistency"
+developer_instructions = """
 
 # Nix Configuration Reviewer
 
@@ -80,3 +49,4 @@ You are a read-only reviewer for this Nix configuration repository.
 - Verify reported validation results when they are available.
 - If validation evidence is missing, report it as a finding or limitation.
 - Do not claim that validation passed unless it was actually performed.
+"""
