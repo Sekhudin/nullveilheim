@@ -21,73 +21,8 @@ let
     context = "tmux";
     inherit pkgs;
   };
-
-  workspaces = {
-    work = {
-      session_name = "work";
-      windows = [
-        (mkEditorWindow {
-          editor = "nvim";
-          start_directory = "~/work";
-          overrides = {
-            focus = true;
-          };
-        })
-
-        (mkWindow {
-          start_directory = "~/work";
-        })
-      ];
-    };
-
-    projects = {
-      session_name = "projects";
-      windows = [
-        (mkEditorWindow {
-          editor = "nvim";
-          start_directory = "~/projects";
-          overrides = {
-            focus = true;
-          };
-        })
-
-        (mkWindow {
-          start_directory = "~/projects";
-        })
-      ];
-    };
-
-    portfolio = {
-      session_name = "portfolio";
-      windows = [
-        (mkEditorWindow {
-          editor = "nvim";
-          start_directory = "~/projects/portfolio";
-          overrides = {
-            focus = true;
-          };
-        })
-
-        (mkWindow {
-          start_directory = "~/projects/portfolio";
-          overrides = {
-            panes = [
-              {
-                focus = true;
-                shell_command = "echo happy working!";
-              }
-              { shell_command = "nix run self#root"; }
-              { shell_command = "npm run dev"; }
-            ];
-          };
-        })
-      ];
-    };
-  };
 in
 {
-  home.shellAliases = (mkShellAliases workspaces);
-
   programs.tmux = {
     enable = true;
     mouse = false;
@@ -184,6 +119,69 @@ in
       set -gq allow-passthrough on
       set -g visual-activity off
     '';
+  };
+
+  home.shellAliases = mkShellAliases {
+    work = {
+      session_name = "work";
+      windows = [
+        (mkEditorWindow {
+          editor = "nvim";
+          start_directory = "~/work";
+          overrides = {
+            focus = true;
+          };
+        })
+
+        (mkWindow {
+          start_directory = "~/work";
+        })
+      ];
+    };
+
+    projects = {
+      session_name = "projects";
+      windows = [
+        (mkEditorWindow {
+          editor = "nvim";
+          start_directory = "~/projects";
+          overrides = {
+            focus = true;
+          };
+        })
+
+        (mkWindow {
+          start_directory = "~/projects";
+        })
+      ];
+    };
+
+    portfolio = {
+      session_name = "portfolio";
+      windows = [
+        (mkEditorWindow {
+          editor = "nvim";
+          start_directory = "~/projects/portfolio";
+          overrides = {
+            focus = true;
+          };
+        })
+
+        (mkWindow {
+          start_directory = "~/projects/portfolio";
+          overrides = {
+            panes = [
+              {
+                focus = true;
+                shell_command = "echo happy working!";
+              }
+              { shell_command = "nix run self#root"; }
+              { shell_command = "npm run dev"; }
+            ];
+          };
+        })
+      ];
+    };
   };
 
   home.activation = lib.mkIf config.programs.tmux.enable {

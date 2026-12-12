@@ -1,7 +1,6 @@
 {
   pkgs,
   config,
-  lib,
   ...
 }:
 
@@ -18,6 +17,13 @@ in
     tree
     rage
     ack
+    fzf
+    fzy
+    dust
+    fd
+    jq
+    ripgrep
+    nixfmt
 
     # self packages
     fuck-agents
@@ -28,15 +34,6 @@ in
     cliamp
     ffmpeg
     spotify-player
-
-    # productivity
-    fzf
-    fzy
-    dust
-    fd
-    jq
-    ripgrep
-    nixfmt
 
     # desktop-app
     slack
@@ -53,14 +50,6 @@ in
   home.shellAliases = {
     rm = "rm -i";
 
-    # common
-    cat = lib.getExe pkgs.bat;
-    du = lib.getExe pkgs.dust;
-    grep = lib.getExe' pkgs.ripgrep "rg";
-
-    # criptography
-    age = lib.getExe pkgs.rage;
-
     # gpg export-backup
     gpg-bp = "gpg --export-options backup --export";
     gpg-rp = "gpg --import-options restore --import";
@@ -73,18 +62,27 @@ in
     gpg-rt = "gpg --import-ownertrust";
 
     # git
-    g = "git";
-    g-d = "git diff";
-    g-s = "git status";
-    g-l = "git log --graph --oneline --all";
-    g-ls = "git log --graph --oneline --all --show-signature";
-    g-ld = "git log --graph --oneline --all --decorate --stat";
-    g-lf = "git log --oneline --all --pretty=format:\"%h%x09%an%x09%ad%x09%s\"";
-    g-fa = "git fetch --all";
-    g-rc = "git rebase --continue";
-    g-ri = "git rebase --interactive";
-    g-tmp = "git commit -m \"temp\" --no-verify";
-    g-plh = "git pull origin (git rev-parse --abbrev-ref HEAD)";
-    g-psh = "git push origin (git rev-parse --abbrev-ref HEAD)";
+    git-b = "git branch";
+    git-bd = "git branch -d";
+
+    git-fa = "git fetch --all";
+    git-fo = "git fetch origin";
+
+    git-r = "git rebase";
+    git-rc = "git rebase --continue";
+    git-ri = "git rebase --interactive";
+
+    git-s = "git switch";
+    git-sc = "git switch -c";
+
+    git-sp = "git stash push -m";
+    git-su = "git stash push -u -m";
+
+    git-po = "git pull --ff-only origin";
+
+    git-l = "git log --graph --oneline --all";
+    git-ls = "git log --graph --oneline --all --show-signature";
+    git-ld = "git log --graph --oneline --all --decorate --stat";
+    git-lf = "git log --oneline --all --pretty=format:\"%h%x09%an%x09%ad%x09%s\"";
   };
 }
