@@ -1,57 +1,37 @@
-{
-  lib,
-  pkgs,
-  ...
-}:
+{ pkgs, ... }:
 
 {
   programs.yazi = {
-    extraPackages =
-      with pkgs;
-      [
-        exiftool
-        unrar
-      ]
-      ++ lib.optionals pkgs.stdenv.hostPlatform.isLinux [
-        imv
-      ];
+    extraPackages = with pkgs; [
+      imv
+    ];
 
     settings = {
       opener = {
-        imv = lib.optionals pkgs.stdenv.hostPlatform.isLinux [
+        open-imv = [
           {
-            run = "imv %s";
+            run = ''
+              dir="$(dirname "$1")"
+              set -- "$dir"/*.{png,jpg,jpeg,webp,gif,bmp,avif,PNG,JPG,JPEG,WEBP,GIF,BMP,AVIF}
+              imv -n "$1" "$@"
+            '';
+            desc = "open with imv";
             orphan = true;
             for = "linux";
-            desc = "Open image with imv";
-          }
-        ];
-
-        unrar = [
-          {
-            run = "sh -c 'for f do unrar x -o+ -idq \"$f\" || 7zz x -aou -sccUTF-8 \"$f\"; done' sh %s";
-            desc = "Extract RAR here";
           }
         ];
       };
 
-      open.prepend_rules =
-        lib.optionals pkgs.stdenv.hostPlatform.isLinux [
-          {
-            mime = "image/*";
-            use = "imv";
-          }
-        ]
-        ++ [
-          {
-            mime = "application/{rar,vnd.rar,x-rar,x-rar-compressed}";
-            use = "unrar";
-          }
-          {
-            url = "*.{rar,cbr}";
-            use = "unrar";
-          }
-        ];
+      open.prepend_rules = [
+        {
+          mime = "image/*";
+          use = [
+            "open"
+            "open-imv"
+            "reveal"
+          ];
+        }
+      ];
     };
   };
 }

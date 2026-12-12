@@ -1,15 +1,8 @@
-{
-  ...
-}:
+{ ... }:
 
 {
   programs.yazi.keymap = {
     mgr.prepend_keymap = [
-      {
-        on = [ "?" ];
-        run = "help";
-        desc = "Open help";
-      }
       {
         on = [ "q" ];
         run = "noop";
@@ -17,6 +10,11 @@
       {
         on = [ "~" ];
         run = "noop";
+      }
+      {
+        on = [ "?" ];
+        run = "help";
+        desc = "Open help";
       }
       {
         on = [
@@ -27,12 +25,16 @@
         desc = "Quit";
       }
       {
-        on = [ "o" ];
+        on = [
+          "o"
+        ];
         run = "plugin smart-enter";
         desc = "Enter directory, or open the file";
       }
       {
-        on = [ "<Enter>" ];
+        on = [
+          "<Enter>"
+        ];
         run = "plugin smart-enter";
         desc = "Enter directory, or open the file";
       }
@@ -53,7 +55,9 @@
         desc = "Go to mount media";
       }
       {
-        on = [ "f" ];
+        on = [
+          "f"
+        ];
         run = "plugin jump-to-char";
         desc = "Jump to char";
       }
