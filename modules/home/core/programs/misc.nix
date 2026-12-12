@@ -8,15 +8,6 @@ let
   core = config.homeCore;
 in
 {
-  home.packages = with pkgs; [
-    slack
-    telegram-desktop
-    wpsoffice
-  ];
-
-  targets.genericLinux.enable = core.standalone;
-  systemd.user.startServices = "sd-switch";
-
   gtk = {
     enable = true;
     iconTheme = {
