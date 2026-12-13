@@ -1,8 +1,4 @@
-{
-  config,
-  pkgs,
-  ...
-}:
+{ pkgs, ... }:
 
 {
   programs.gpg = {
@@ -14,8 +10,6 @@
 
   services.gpg-agent = {
     enable = true;
-    enableFishIntegration = config.programs.fish.enable;
-    enableZshIntegration = config.programs.zsh.enable;
     enableSshSupport = true;
     defaultCacheTtl = 3600;
     maxCacheTtl = 999999;

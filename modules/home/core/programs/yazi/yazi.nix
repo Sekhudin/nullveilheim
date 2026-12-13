@@ -12,8 +12,6 @@ in
 {
   programs.yazi = {
     enable = true;
-    enableFishIntegration = config.programs.fish.enable;
-    enableZshIntegration = config.programs.zsh.enable;
     theme = {
       app.overall = lib.mkIf (!desktop.enable) {
         bg = theme.tokens.bg;

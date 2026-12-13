@@ -51,21 +51,10 @@ in
       generateCaches = false;
     };
 
-    nix-index = {
-      enable = true;
-      enableFishIntegration = config.programs.fish.enable;
-      enableZshIntegration = config.programs.zsh.enable;
+    nix-index.enable = true;
 
-    };
+    dircolors.enable = true;
 
-    dircolors = {
-      enable = true;
-      enableFishIntegration = config.programs.fish.enable;
-    };
-
-    zoxide = {
-      enable = true;
-      enableFishIntegration = config.programs.fish.enable;
-    };
+    zoxide.enable = true;
   };
 }

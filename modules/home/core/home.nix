@@ -47,6 +47,14 @@ in
     "$HOME/.yarn/bin"
   ];
 
+  home.shell = {
+    enableBashIntegration = config.programs.bash.enable;
+    enableFishIntegration = config.programs.fish.enable;
+    enableZshIntegration = config.programs.zsh.enable;
+    enableNushellIntegration = config.programs.nushell.enable;
+    enableIonIntegration = config.programs.ion.enable;
+  };
+
   home.shellAliases = {
     rm = "rm -i";
 

@@ -19,8 +19,6 @@ in
 {
   programs.starship = {
     enable = true;
-    enableFishIntegration = config.programs.fish.enable;
-    enableZshIntegration = config.programs.zsh.enable;
     settings = {
       add_newline = true;
       command_timeout = 1000;

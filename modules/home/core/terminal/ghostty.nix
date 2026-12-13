@@ -14,8 +14,6 @@ in
 {
   programs.ghostty = {
     enable = core.terminal == "ghostty";
-    enableFishIntegration = config.programs.fish.enable;
-    enableZshIntegration = config.programs.zsh.enable;
     settings = {
       theme = if desktop.enable then desktop.use else theme.name;
       background-opacity = theme.opacity;
