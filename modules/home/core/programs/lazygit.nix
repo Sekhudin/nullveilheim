@@ -7,9 +7,7 @@
     enableZshIntegration = config.programs.zsh.enable;
     shellWrapperName = "lg";
     settings = {
-      gui = {
-        promptOnReturn = false;
-      };
+      promptToReturnFromSubprocess = false;
     };
   };
 }
