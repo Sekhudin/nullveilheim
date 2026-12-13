@@ -15,67 +15,19 @@ in
   programs.git = {
     enable = true;
     settings = {
-      init = {
-        defaultBranch = "main";
-      };
-      gpg = {
-        program = "gpg";
-      };
-      rerere = {
-        enable = true;
-      };
-      commit = {
-        gpgSign = true;
-      };
-      pull = {
-        ff = "only";
-      };
-      diff = {
-        tool = "vimdiff";
-      };
-      difftool = {
-        prompt = false;
-      };
-      merge = {
-        tool = "vimdiff";
-      };
-      include = {
-        path = "${homeDirectory}/.config/git/identities.gitconfig";
-      };
+      rerere.enable = true;
+      commit.gpgSign = true;
+      difftool.prompt = false;
+      gpg.program = "gpg";
+      init.defaultBranch = "main";
+      pull.ff = "only";
+      diff.tool = "vimdiff";
+      merge.tool = "vimdiff";
+      include.path = "${homeDirectory}/.config/git/identities.gitconfig";
       url = {
-        "git@gitlab.com:" = {
-          insteadOf = "https://gitlab.com/";
-        };
-        "git@bitbucket.org:" = {
-          insteadOf = "https://bitbucket.org/";
-        };
-      };
-      alias = {
-        a = "add";
-        aa = "add .";
+        "git@gitlab.com:".insteadOf = "https://gitlab.com/";
+        "git@bitbucket.org:".insteadOf = "https://bitbucket.org/";
 
-        c = "commit";
-        ca = "commit --amend";
-        can = "commit --amend --no-edit";
-
-        r = "rebase";
-        ri = "rebase -i";
-        rc = "rebase --continue";
-        ra = "rebase --abort";
-        ro = "rebase origin/main";
-
-        f = "fetch";
-        fa = "fetch --all";
-
-        co-a = "!f() { git checkout --ours -- \"\${@:-.}\"; git add -u \"\${@:-.}\"; }; f";
-        co-e = "!f() { git checkout --theirs -- \"\${@:-.}\"; git add -u \"\${@:-.}\"; }; f";
-
-        b = "branch";
-        bs = ''
-          branch --sort=-committerdate --format='%(HEAD)%(color:yellow) %(refname:short)
-          | %(color:bold red)%(committername) | %(color:bold green)%(committerdate:relative)
-          | %(color:blue)%(subject)%(color:reset)' --color=always
-        '';
       };
     };
   };
