@@ -6,6 +6,10 @@
     enableFishIntegration = config.programs.fish.enable;
     enableZshIntegration = config.programs.zsh.enable;
     shellWrapperName = "lg";
-    settings = { };
+    settings = {
+      gui = {
+        promptOnReturn = false;
+      };
+    };
   };
 }
