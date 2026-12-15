@@ -3,11 +3,6 @@
 {
   plugins.which-key.settings.spec = [
     {
-      __unkeyed-1 = "<leader>d";
-      group = "database";
-      icon = icon.database;
-    }
-    {
       __unkeyed-1 = "<leader>g";
       group = "git";
     }

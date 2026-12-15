@@ -9,8 +9,6 @@
       disable_filetype = [
         "alpha"
         "dashboard"
-        "dbui"
-        "dbout"
         "help"
         "lazy"
         "mason"

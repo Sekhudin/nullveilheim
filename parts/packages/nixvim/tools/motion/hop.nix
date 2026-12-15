@@ -22,9 +22,9 @@ in
   plugins.which-key = lib.mkIf enableHop {
     settings.spec = [
       {
-        __unkeyed-1 = "sc";
-        __unkeyed-2 = "<cmd>HopChar2<cr>";
-        desc = "seek char";
+        __unkeyed-1 = "<leader>s";
+        __unkeyed-2 = "<cmd>HopLineStart<cr>";
+        desc = "seek line";
         mode = [
           "n"
           "v"
@@ -34,6 +34,15 @@ in
         __unkeyed-1 = "sl";
         __unkeyed-2 = "<cmd>HopLineStart<cr>";
         desc = "seek line";
+        mode = [
+          "n"
+          "v"
+        ];
+      }
+      {
+        __unkeyed-1 = "sc";
+        __unkeyed-2 = "<cmd>HopChar2<cr>";
+        desc = "seek char";
         mode = [
           "n"
           "v"

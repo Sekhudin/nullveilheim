@@ -1,6 +1,27 @@
 { ... }:
 
 {
+  extraConfigLuaPost = ''
+    local function next_hunk()
+      if vim.wo.diff then
+        vim.cmd.normal({ "]c", bang = true })
+      else
+        require("gitsigns").next_hunk()
+      end
+    end
+
+    local function prev_hunk()
+      if vim.wo.diff then
+        vim.cmd.normal({ "[c", bang = true })
+      else
+        require("gitsigns").prev_hunk()
+      end
+    end
+
+    vim.keymap.set("n", "]c", next_hunk, { desc = "next changed hunk" })
+    vim.keymap.set("n", "[c", prev_hunk, { desc = "previous changed hunk" })
+  '';
+
   plugins.gitsigns = {
     enable = true;
     lazyLoad.settings.event = [ "BufReadPost" ];

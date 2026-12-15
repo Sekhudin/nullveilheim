@@ -13,8 +13,6 @@
         local exclude = {
           "alpha",
           "dashboard",
-          "dbui",
-          "dbout",
           "help",
           "mason",
           "neo-tree",
