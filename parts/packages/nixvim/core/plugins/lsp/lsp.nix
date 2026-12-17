@@ -105,22 +105,17 @@
         enable = true;
         autostart = true;
       };
-      tsgo = {
+      ts_ls = {
         enable = false;
         autostart = true;
       };
-      ts_ls = {
+      tsc = {
+        enable = false;
+        autostart = true;
+      };
+      vtsls = {
         enable = true;
         autostart = true;
-        extraOptions = {
-          root_dir.__raw = ''
-            require("lspconfig.util").root_pattern(
-              "tsconfig.json",
-              "package.json",
-              ".git"
-            )
-          '';
-        };
       };
 
       # Lua
